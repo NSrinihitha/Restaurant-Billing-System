@@ -1,0 +1,62 @@
+#include <stdio.h>
+
+struct MenuItem {
+    char name[50];
+    int quantity;
+    float price;
+    float total;
+};
+
+void displayMenu(struct MenuItem menu[], int size) {
+    printf("Menu:\n");
+    printf("----------------------------------\n");
+    printf("Item\t\tQuantity\tPrice\n");
+    printf("----------------------------------\n");
+    int i;
+    for (i = 0; i < size; i++) {
+        printf("%s\t\t%d\t\t%.2f\n", menu[i].name, menu[i].quantity, menu[i].price);
+    }
+    printf("----------------------------------\n");
+}
+
+float calculateBill(struct MenuItem menu[], int size) {
+    float totalBill = 0;
+    int i;
+    for (i = 0; i < size; i++) { menu[i].total = menu[i].quantity * menu[i].price;
+        totalBill += menu[i].total;
+    }
+    return totalBill;
+}
+
+int main() {
+    int numItems;
+    printf("Enter the number of menu items: ");
+    scanf("%d", &numItems);
+    struct MenuItem menu[numItems];
+    int i;
+
+    // Input menu items
+    for (i = 0; i < numItems; i++) {
+        printf("\nEnter details for Item %d:\n", i + 1);
+        printf("Name: ");
+        scanf("%s", menu[i].name);
+        printf("Quantity: ");
+        scanf("%d", &menu[i].quantity);
+        printf("Price: ");
+        scanf("%f", &menu[i].price);
+    }
+displayMenu(menu, numItems);
+
+    float billAmount = calculateBill(menu, numItems);
+
+    printf("\n\n--------BILLING DETAILS--------\n");
+    printf("----------------------------------\n");
+    printf("Item\t\tQuantity\tPrice\t\tTotal\n");
+    printf("----------------------------------\n");
+    for (i = 0; i < numItems; i++) {
+        printf("%s\t\t%d\t\t%.2f\t\t%.2f\n", menu[i].name, menu[i].quantity, menu[i].price, menu[i].total);
+    }
+    printf("----------------------------------\n"); printf("Total Bill Amount: %.2f\n", billAmount);
+
+    return 0;
+}
